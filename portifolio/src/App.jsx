@@ -342,14 +342,7 @@ export default function App() {
                   Desenvolvimento de Sistemas pela UNA Belo Horizonte.
                 </Reveal>
                 <Reveal className="about-links">
-                  <a
-                    className="botao"
-                    href={RESUME_URL}
-                    download={RESUME_FILENAME}
-                  >
-                    <span>Baixar currículo</span>
-                    <FiDownload className="seta" />
-                  </a>
+                  
                   <a
                     className="social-icon"
                     href={github}

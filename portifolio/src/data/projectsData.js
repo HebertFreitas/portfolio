@@ -1,3 +1,5 @@
+import landingPageImage from "../../assets/landingpage.jpeg";
+
 export const projectsData = [
   {
     id: "portfolio",
@@ -15,7 +17,7 @@ export const projectsData = [
       "Landing page institucional da Clínica Ser Caminho, com layout responsivo, seções de serviços e conversão para agendamento.",
     stack: ["React", "TypeScript", "Next.js"],
     demo: "https://clinica-ser-caminho-msgi.vercel.app/",
-    image: "/projects/landingpage.jpeg",
+    image: landingPageImage,
   },
   {
     id: "ser-caminho-agendamento",

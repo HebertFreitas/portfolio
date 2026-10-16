@@ -41,4 +41,14 @@ export const skillsData = [
       { name: "Figma", icon: "/uploads/figma.png" },
     ],
   },
+  {
+    title: "IAs",
+    delay: 0.25,
+    skills: [
+      { name: "Codex", icon: "/uploads/openai.svg" },
+      { name: "Claude", icon: "/uploads/claude.svg" },
+      { name: "Cursor", icon: "/uploads/cursor.svg" },
+      { name: "ChatGPT", icon: "/uploads/openai.svg" },
+    ],
+  },
 ];

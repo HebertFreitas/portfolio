@@ -17,7 +17,7 @@ export const experiencesData = [
   {
     id: "academic",
     type: "Acadêmico",
-    period: "2021 — 2023",
+    period: "2021 — 2022",
     role: "Analista de Banco de Dados",
     company: "PLEXXUS SOLUÇÕES TECNOLOGICAS",
     description:
@@ -32,7 +32,7 @@ export const experiencesData = [
   {
     id: "personal",
     type: "Pessoal",
-    period: "2020 — Presente",
+    period: "Formado em 2021",
     role: "Formação Acadêmica",
     company: "UNA BELO HORIZONTE",
     description:
