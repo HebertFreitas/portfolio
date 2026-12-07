@@ -3,41 +3,18 @@ import { motion, useReducedMotion } from "motion/react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import { projectsData } from "./data/projectsData";
-import { experiencesData } from "./data/experiencesData";
-import { skillsData } from "./data/skillsData";
+import { servicesData } from "./data/servicesData";
 import { RESUME_URL, RESUME_FILENAME } from "./data/siteLinks";
 import { Opening } from "./components/Opening";
+import { WorksShowcase } from "./components/WorksShowcase";
+import { ServicesWheel } from "./components/ServicesWheel";
 import { usePortfolioEffects } from "./lib/usePortfolioEffects";
 
 const whatsapp = "https://wa.me/5531991059695";
 const linkedin = "https://www.linkedin.com/in/hebert-freitas-775093175/";
 const github = "https://github.com/HebertFreitas";
-const services = [
-  [
-    "Sites profissionais",
-    "Sites e landing pages responsivos, rápidos e pensados para apresentar sua marca e transformar visitas em conversas.",
-  ],
-  [
-    "Sistemas sob medida",
-    "Agendamento, autenticação, dashboards e gestão. Aplicações que acompanham o fluxo real do seu negócio.",
-  ],
-  [
-    "Aplicativos mobile",
-    "Apps para Android e iOS com Flutter e Dart, integrados aos serviços e dados que sua empresa precisa.",
-  ],
-  [
-    "Back-end e APIs",
-    "APIs REST com C# e .NET. Integrações que conectam interfaces, serviços e processos em uma solução completa.",
-  ],
-  [
-    "Banco de dados",
-    "Modelagem, consultas e integração com SQL Server, MySQL e Firebase. Dados organizados para sustentar o crescimento.",
-  ],
-  [
-    "Interfaces e experiência",
-    "Do protótipo no Figma à interface em React e TypeScript, com atenção à usabilidade e a cada tamanho de tela.",
-  ],
-];
+// primeiro trabalho na área foi em 2021
+const yearsCoding = new Date().getFullYear() - 2021;
 
 function Reveal({ children, className = "", as = "div", delay = 0 }) {
   const reduced = useReducedMotion();
@@ -108,88 +85,6 @@ function Brand() {
     </a>
   );
 }
-function Project({ project, index }) {
-  const [open, setOpen] = useState(index === 0);
-  return (
-    <Reveal as="article" className="caso">
-      <div data-aberto={open}>
-        <button
-          className="caso-topo"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls={`project-${project.id}`}
-        >
-          <span className="caso-nome display">{project.title}</span>
-          <span className="caso-tags">
-            {project.stack.slice(0, 3).map((tag) => (
-              <span className="caso-tag rotulo" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </span>
-          <span className="caso-sinal" aria-hidden="true">
-            <i />
-            <i />
-          </span>
-        </button>
-        <div
-          className="caso-painel"
-          id={`project-${project.id}`}
-          inert={!open ? true : undefined}
-        >
-          <div className="caso-painel-interno">
-            <p className="caso-texto">{project.description}</p>
-            <div className="project-gallery">
-              <figure className="project-preview">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={`Prévia de ${project.title}`}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="portfolio-preview">
-                    <span className="rotulo">HEBERT FREITAS · FULL STACK</span>
-                    <strong>
-                      Ideias que viram
-                      <br />
-                      <em>experiências.</em>
-                    </strong>
-                    <img
-                      src="/uploads/hebert-portrait-gray.png"
-                      alt="Retrato de Hebert Freitas no portfólio"
-                      loading="lazy"
-                    />
-                    <span className="preview-foot">REACT / FLUTTER / .NET</span>
-                  </div>
-                )}
-              </figure>
-              <div className="project-detail">
-                <p className="rotulo">Tecnologias</p>
-                <div className="project-stack">
-                  {project.stack.map((tag) => (
-                    <span className="caso-tag rotulo" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  className="botao"
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>Ver projeto</span>
-                  <FiArrowRight className="seta" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
 export default function App() {
   const [entered, setEntered] = useState(() => Boolean(window.location.hash));
   const [menu, setMenu] = useState(false);
@@ -222,14 +117,14 @@ export default function App() {
             ["sobre", "Sobre"],
             ["trabalhos", "Trabalhos"],
             ["servicos", "Serviços"],
-          ].map(([id, label]) => (
+          ].map(([id, label], i) => (
             <a
               key={id}
               className={active === id ? "ativo" : ""}
               href={`#${id}`}
               onClick={() => setMenu(false)}
             >
-              {label}
+              <span className="menu-n">0{i + 1}</span> {label}
             </a>
           ))}
         </nav>
@@ -295,12 +190,12 @@ export default function App() {
         <section className="secao secao--textura sobre" id="sobre">
           <div className="envelope">
             <Reveal as="p" className="rotulo">
-              Sobre mim
+              <i>01</i> Sobre mim
             </Reveal>
             <Title className="sobre-tese">
               {[
-                { text: "Transformo ideias em produtos digitais" },
-                { text: "completos", em: true },
+                { text: "Eu crio sites, sistemas e apps que fazem o negócio" },
+                { text: "vender mais", em: true },
                 { text: "— da interface ao banco de dados." },
               ]}
             </Title>
@@ -312,34 +207,35 @@ export default function App() {
                 />
                 <Reveal as="ul" className="numeros">
                   <li>
-                    <b>Web</b>
-                    <span className="rotulo">React & TypeScript</span>
+                    <b>{yearsCoding}+</b>
+                    <span className="rotulo">anos de código</span>
                   </li>
                   <li>
-                    <b>Mobile</b>
-                    <span className="rotulo">Flutter & Dart</span>
+                    <b>{projectsData.length}</b>
+                    <span className="rotulo">projetos no ar</span>
                   </li>
                   <li>
-                    <b>APIs</b>
-                    <span className="rotulo">C# & .NET</span>
+                    <b>3</b>
+                    <span className="rotulo">web, mobile e API</span>
                   </li>
                 </Reveal>
               </figure>
               <div className="sobre-texto">
                 <Reveal as="p" className="lead">
                   Prazer, Hebert Freitas. Sou desenvolvedor Full Stack em Belo
-                  Horizonte. Construo aplicações web e mobile, conectando
-                  interfaces, APIs e dados para resolver problemas reais.
+                  Horizonte e construo aplicações web e mobile — interface, API
+                  e banco de dados, do protótipo à entrega em produção.
                 </Reveal>
                 <Reveal as="p">
-                  Atuo na EMIVE desde janeiro de 2022, desenvolvendo interfaces
-                  em React e TypeScript, APIs .NET e aplicativos com Flutter —
-                  do protótipo à entrega em produção.
+                  Escuto o que o negócio precisa, entrego o que prometo e
+                  prefiro mostrar resultado a prometer. Cada projeto é pensado
+                  pra funcionar bem no celular, carregar rápido e ser fácil de
+                  manter.
                 </Reveal>
                 <Reveal as="p">
-                  Minha experiência também passa por modelagem de dados, SQL
-                  Server e dashboards. Tenho formação em Análise e
-                  Desenvolvimento de Sistemas pela UNA Belo Horizonte.
+                  Quem me contrata não quer só “um site” ou “um app”. Quer mais
+                  clientes, mais tempo e menos dor de cabeça. Sou formado em
+                  Análise e Desenvolvimento de Sistemas pela UNA Belo Horizonte.
                 </Reveal>
                 <Reveal className="about-links">
                   
@@ -364,84 +260,40 @@ export default function App() {
                 </Reveal>
               </div>
             </div>
-            <div className="experience-list">
-              <Reveal as="p" className="rotulo">
-                Minha trajetória
-              </Reveal>
-              {experiencesData.map((item) => (
-                <Reveal className="experience-row" key={item.id}>
-                  <span className="rotulo">{item.period}</span>
-                  <div>
-                    <h3>{item.role}</h3>
-                    <p>{item.company}</p>
-                  </div>
-                  <p>{item.description}</p>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </section>
         <section className="secao secao--liso trabalhos" id="trabalhos">
           <div className="envelope">
             <Reveal as="header" className="cabeca-secao">
-              <p className="rotulo">Trabalhos</p>
-              <p className="cabeca-secao-nota">Seleção de projetos</p>
+              <p className="rotulo">
+                <i>02</i> Trabalhos
+              </p>
+              <p className="cabeca-secao-nota">
+                Seleção · {String(projectsData.length).padStart(2, "0")} projetos
+              </p>
             </Reveal>
             <Title className="secao-titulo">
               {[{ text: "Trabalhos" }, { text: "entregues.", em: true }]}
             </Title>
-            <div className="lista-cases">
-              {projectsData.map((project, index) => (
-                <Project project={project} index={index} key={project.id} />
-              ))}
-            </div>
+            <Reveal as="p" className="vitrine-nota">
+              Toque num projeto e role o site de verdade, sem sair daqui.
+            </Reveal>
           </div>
+          <WorksShowcase projects={projectsData} />
         </section>
         <section className="secao secao--textura servicos" id="servicos">
           <div className="envelope">
             <Reveal as="p" className="rotulo">
-              Serviços
+              <i>03</i> Serviços
             </Reveal>
             <Title className="secao-titulo">
               {[
                 { text: "O site é a porta de entrada." },
-                { text: "A solução cresce com o seu negócio.", em: true },
+                { text: "O resto entra conforme você cresce.", em: true },
               ]}
             </Title>
-            <ol className="lista-servicos">
-              {services.map(([title, description], i) => (
-                <Reveal
-                  as="li"
-                  className="servico"
-                  key={title}
-                  delay={(i % 3) * 0.08}
-                >
-                  <h3 className="servico-titulo">{title}</h3>
-                  <p className="servico-texto">{description}</p>
-                </Reveal>
-              ))}
-            </ol>
-            <div className="skills-block">
-              <Reveal as="p" className="rotulo">
-                Tecnologias que fazem acontecer
-              </Reveal>
-              <div className="skills-grid">
-                {skillsData.map((category) => (
-                  <Reveal key={category.title}>
-                    <h3>{category.title}</h3>
-                    <div className="skill-items">
-                      {category.skills.map((skill) => (
-                        <span key={skill.name}>
-                          <img src={skill.icon} alt="" loading="lazy" />
-                          {skill.name}
-                        </span>
-                      ))}
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
           </div>
+          <ServicesWheel services={servicesData} />
         </section>
         <footer className="secao secao--liso rodape" id="contato">
           <div className="envelope">
@@ -451,8 +303,8 @@ export default function App() {
                   {[{ text: "Tem um projeto?" }]}
                 </Title>
                 <Reveal as="p" className="rodape-lead">
-                  Me conta o que você precisa. Vamos encontrar a melhor forma de
-                  transformar sua ideia em uma solução web, mobile ou back-end.
+                  Me conta o que o seu negócio precisa. Se eu não for a pessoa
+                  certa pra isso, eu falo na hora.
                 </Reveal>
               </div>
               <Reveal>
@@ -490,7 +342,7 @@ export default function App() {
               </div>
               <div>
                 <p className="rotulo">O que</p>
-                <p>Web, mobile e soluções Full Stack</p>
+                <p>Sites, sistemas e aplicativos</p>
               </div>
               <div>
                 <p className="rotulo">Conecte-se</p>
